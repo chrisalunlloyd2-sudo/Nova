@@ -139,3 +139,13 @@ checkpoints/
 HEARTBEAT.json
 *.session
 session-*.log
+# --- catalogued binaries (see CATALOGUE.md) ---
+# Listed individually, not as *.so / *.jar: the rule is a
+# threshold on the FILE, so small ones of the same type ship.
+/dist/darwin_cli.exe
+/build/darwin_cli/darwin_cli.pkg
+
+__pycache__/
+.gradle/
+.idea/
+
