@@ -14,6 +14,7 @@ except ImportError:
     sys.exit(1)
 
 def main():
+    """Main (function)."""
     if len(sys.argv) < 2:
         print("[!] ERROR: No target folder provided.")
         print("[!] Please drag and drop a folder onto the .bat icon.")
