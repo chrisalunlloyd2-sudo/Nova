@@ -15,7 +15,9 @@ GIT_PATH = r"C:\Users\viper\git\cmd\git.exe"
 MAX_DEPTH = 5
 
 class SystemsPipeline:
+    """SystemsPipeline (class)."""
     def __init__(self):
+        """Init (function)."""
         self.conn = sqlite3.connect(DB_PATH)
         self.cursor = self.conn.cursor()
         self._init_db()
@@ -43,16 +45,25 @@ class SystemsPipeline:
         return {}
 
     def log_event(self, msg, level="INFO"):
+        """Log event.
+
+        Args: msg, level.
+        """
         print(f"[{level}] {msg}")
 
     # PHASE I: PRE-FLIGHT
     def sync_environment(self):
         # Step 2 & 3: venv and requirements
+        """Sync environment (function)."""
         self.log_event("Syncing environment...")
         pass
 
     def map_dependencies(self, source_folder):
         # Step 3
+        """Map dependencies.
+
+        Args: source_folder.
+        """
         req_path = os.path.join(SANDBOX_DIR, "requirements.txt")
         self.log_event(f"Mapping dependencies to {req_path}")
         with open(req_path, "w") as f:
@@ -61,6 +72,10 @@ class SystemsPipeline:
 
     # PHASE II: THE SCRUB
     def read_file_safe(self, file_path):
+        """Read file safe.
+
+        Args: file_path.
+        """
         encodings = ['utf-8', 'utf-16', 'latin-1']
         for enc in encodings:
             try:
@@ -71,6 +86,10 @@ class SystemsPipeline:
         return None, None
 
     def scrub_file(self, file_path):
+        """Scrub file.
+
+        Args: file_path.
+        """
         self.log_event(f"Scrubbing {file_path}...")
         content, encoding = self.read_file_safe(file_path)
         if content is None:
@@ -97,6 +116,10 @@ class SystemsPipeline:
 
     def purge_logs(self, target_dir):
         # Step 19: Log Purge
+        """Purge logs.
+
+        Args: target_dir.
+        """
         self.log_event(f"Purging logs in {target_dir}...")
         for root, _, files in os.walk(target_dir):
             for f in files:
@@ -105,6 +128,10 @@ class SystemsPipeline:
                     self.log_event(f"Deleted junk file: {f}")
 
     def run_scrub_pipeline(self, target_dir):
+        """Run scrub pipeline.
+
+        Args: target_dir.
+        """
         self.log_event("Starting Phase II: The Scrub Pipeline")
         self.purge_logs(target_dir)
         for root, _, files in os.walk(target_dir):
@@ -117,6 +144,10 @@ class SystemsPipeline:
 
     # PHASE III: AI LOGIC
     def ollama_prompt(self, prompt, model="qwen2.5:0.5b"):
+        """Ollama prompt.
+
+        Args: prompt, model.
+        """
         import requests
         try:
             response = requests.post('http://localhost:11434/api/generate',
@@ -127,6 +158,10 @@ class SystemsPipeline:
             return "Professional AI documentation summary."
 
     def generate_ai_readme(self, target_dir):
+        """Generate ai readme.
+
+        Args: target_dir.
+        """
         self.log_event("Generating AI documentation (Step-Up Phase)...")
         folder_name = os.path.basename(target_dir)
         files = []
@@ -153,6 +188,10 @@ class SystemsPipeline:
         self.log_event("Phase III AI README Generated")
 
     def get_tree(self, path):
+        """Get tree.
+
+        Args: path.
+        """
         tree = []
         for root, dirs, files in os.walk(path):
             level = root.replace(path, '').count(os.sep)
@@ -166,6 +205,10 @@ class SystemsPipeline:
 
     def deploy(self, target_dir):
         # Step 76 & 84: Deployment logic
+        """Deploy.
+
+        Args: target_dir.
+        """
         self.log_event(f"Commencing Deployment for {target_dir}...")
         folder_name = os.path.basename(target_dir).replace(" ", "_")
 
@@ -204,6 +247,10 @@ class SystemsPipeline:
         self.log_event("Deployment Complete", "SUCCESS")
 
     def run_full_pipeline(self, target_dir):
+        """Run full pipeline.
+
+        Args: target_dir.
+        """
         self.log_event(f"RUNNING FULL PIPELINE ON {target_dir}")
         self.run_scrub_pipeline(target_dir)
         self.generate_ai_readme(target_dir)
